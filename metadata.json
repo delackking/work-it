@@ -1,0 +1,6 @@
+{
+  "name": "WORKIT — Your To-Do, Done.",
+  "description": "Multi-role local services ecosystem prototype connecting customers, verified professionals, runners, local business partners, and operations dispatch across Delhi NCR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
