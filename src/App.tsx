@@ -9,30 +9,45 @@ import { RoleSwitcherSheet } from './components/navigation/RoleSwitcherSheet';
 import { WorkitProvider, useWorkit } from './context/WorkitContext';
 import { DemoHub } from './pages/DemoHub';
 
+import type { AppRole } from './types/workit';
+
 const WorkitShell: React.FC = () => {
   const { activeRole, toast } = useWorkit();
   const [roleSheetOpen, setRoleSheetOpen] = useState(false);
+  const [initialLoginPortal, setInitialLoginPortal] = useState<AppRole | null>(null);
+
+  const openLoginSheet = (portal?: AppRole) => {
+    setInitialLoginPortal(portal ?? null);
+    setRoleSheetOpen(true);
+  };
 
   return (
     <>
       {activeRole === 'hub' && <DemoHub />}
       {activeRole === 'customer' && (
-        <CustomerApp onOpenRoleSwitcher={() => setRoleSheetOpen(true)} />
+        <CustomerApp onOpenRoleSwitcher={openLoginSheet} />
       )}
       {activeRole === 'pro' && (
-        <ProApp onOpenRoleSwitcher={() => setRoleSheetOpen(true)} />
+        <ProApp onOpenRoleSwitcher={() => openLoginSheet()} />
       )}
       {activeRole === 'runner' && (
-        <RunnerApp onOpenRoleSwitcher={() => setRoleSheetOpen(true)} />
+        <RunnerApp onOpenRoleSwitcher={() => openLoginSheet()} />
       )}
       {activeRole === 'partner' && (
-        <PartnerApp onOpenRoleSwitcher={() => setRoleSheetOpen(true)} />
+        <PartnerApp onOpenRoleSwitcher={() => openLoginSheet()} />
       )}
       {activeRole === 'admin' && (
-        <AdminApp onOpenRoleSwitcher={() => setRoleSheetOpen(true)} />
+        <AdminApp onOpenRoleSwitcher={() => openLoginSheet()} />
       )}
 
-      <RoleSwitcherSheet open={roleSheetOpen} onClose={() => setRoleSheetOpen(false)} />
+      <RoleSwitcherSheet
+        open={roleSheetOpen}
+        initialPortal={initialLoginPortal}
+        onClose={() => {
+          setRoleSheetOpen(false);
+          setInitialLoginPortal(null);
+        }}
+      />
 
       {/* Accessible Non-Blocking Toast Feedback */}
       {toast && (

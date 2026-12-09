@@ -330,7 +330,7 @@ export const PartnerApp: React.FC<PartnerAppProps> = ({ onOpenRoleSwitcher }) =>
               className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#064C32] hover:bg-[#087A48] text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <Layers className="w-3.5 h-3.5" />
-              Roles
+              Switch Login
             </button>
           </div>
         </header>

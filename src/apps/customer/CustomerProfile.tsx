@@ -1,28 +1,38 @@
 import React, { useState } from 'react';
 import {
   Bell,
+  Bike,
+  Building2,
   CreditCard,
   HelpCircle,
-  LogOut,
+  LayoutDashboard,
+  LogIn,
   MapPin,
   Plus,
   Shield,
   User,
+  Wrench,
 } from 'lucide-react';
 import { useWorkit } from '../../context/WorkitContext';
 import { DELHI_NCR_AREAS } from '../../data/seedData';
+import type { AppRole } from '../../types/workit';
 import { formatINR } from '../../utils/pricing';
 
 interface CustomerProfileProps {
   onLaunchOnboarding: () => void;
+  onOpenPortalLogin: (portal?: AppRole) => void;
+  onOpenAbout: () => void;
 }
 
-export const CustomerProfile: React.FC<CustomerProfileProps> = ({ onLaunchOnboarding }) => {
+export const CustomerProfile: React.FC<CustomerProfileProps> = ({
+  onLaunchOnboarding,
+  onOpenPortalLogin,
+  onOpenAbout,
+}) => {
   const {
     activeCustomer,
     updateCustomerProfile,
     addCustomerAddress,
-    setActiveRole,
     showToast,
   } = useWorkit();
 
@@ -242,7 +252,60 @@ export const CustomerProfile: React.FC<CustomerProfileProps> = ({ onLaunchOnboar
         </div>
       </div>
 
-      {/* Help & Switch Role */}
+      {/* Partner, Pro & Staff Logins */}
+      <div className="rounded-2xl bg-white border border-[#E8ECE8] p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-bold text-[#17251E] inline-flex items-center gap-1.5">
+              <LogIn className="w-4 h-4 text-[#F47721]" />
+              Partner, Pro &amp; Staff Logins
+            </h2>
+            <p className="text-xs text-[#69756E] mt-0.5">
+              Sign in to a service professional, runner, business partner, or operations account.
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button
+            type="button"
+            onClick={() => onOpenPortalLogin('pro')}
+            className="min-h-[48px] p-3 rounded-xl border border-[#E8ECE8] bg-[#FAFBF9] hover:border-[#064C32] text-left transition-colors"
+          >
+            <Wrench className="w-4 h-4 text-[#064C32] mb-1.5" />
+            <span className="block text-xs font-bold text-[#17251E]">WORKIT Pro</span>
+            <span className="block text-[11px] text-[#69756E]">Pro Login</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenPortalLogin('runner')}
+            className="min-h-[48px] p-3 rounded-xl border border-[#E8ECE8] bg-[#FAFBF9] hover:border-[#064C32] text-left transition-colors"
+          >
+            <Bike className="w-4 h-4 text-[#F47721] mb-1.5" />
+            <span className="block text-xs font-bold text-[#17251E]">Runner App</span>
+            <span className="block text-[11px] text-[#69756E]">Rider Login</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenPortalLogin('partner')}
+            className="min-h-[48px] p-3 rounded-xl border border-[#E8ECE8] bg-[#FAFBF9] hover:border-[#064C32] text-left transition-colors"
+          >
+            <Building2 className="w-4 h-4 text-[#064C32] mb-1.5" />
+            <span className="block text-xs font-bold text-[#17251E]">Partner Portal</span>
+            <span className="block text-[11px] text-[#69756E]">Business Login</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenPortalLogin('admin')}
+            className="min-h-[48px] p-3 rounded-xl border border-[#E8ECE8] bg-[#FAFBF9] hover:border-[#064C32] text-left transition-colors"
+          >
+            <LayoutDashboard className="w-4 h-4 text-[#087A48] mb-1.5" />
+            <span className="block text-xs font-bold text-[#17251E]">Admin Console</span>
+            <span className="block text-[11px] text-[#69756E]">Staff Login</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Help & Support */}
       <div className="rounded-2xl bg-white border border-[#E8ECE8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs">
           <HelpCircle className="w-4 h-4 text-[#087A48] shrink-0" />
@@ -251,21 +314,20 @@ export const CustomerProfile: React.FC<CustomerProfileProps> = ({ onLaunchOnboar
             <p className="text-[#69756E]">Delhi NCR Support: +91 11 4089 2400 (7 AM – 10 PM)</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenAbout}
+            className="min-h-[40px] px-3.5 rounded-xl bg-[#E8F3E9] text-xs font-bold text-[#064C32]"
+          >
+            About WORKIT
+          </button>
           <button
             type="button"
             onClick={() => showToast('Support callback scheduled in 5 mins (simulated)', 'info')}
             className="min-h-[40px] px-3.5 rounded-xl border border-[#E8ECE8] text-xs font-bold text-[#17251E]"
           >
             Request Callback
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveRole('hub')}
-            className="min-h-[40px] px-3.5 rounded-xl bg-[#FFF9EF] border border-[#F47721]/40 text-xs font-bold text-[#F47721] inline-flex items-center gap-1.5"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            Demo Hub
           </button>
         </div>
       </div>

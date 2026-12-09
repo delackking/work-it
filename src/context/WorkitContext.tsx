@@ -239,7 +239,7 @@ export const WorkitProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     if (roleParam && ['hub', 'customer', 'pro', 'runner', 'partner', 'admin'].includes(roleParam)) {
       return roleParam;
     }
-    return 'hub';
+    return 'customer';
   });
   const [activeCustomerId] = useState('cust-ansh');
   const [activeProId, setActiveProId] = useState('pro-rohit');

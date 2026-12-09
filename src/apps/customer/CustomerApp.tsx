@@ -5,7 +5,9 @@ import {
   ChevronDown,
   Compass,
   Home,
+  Info,
   Layers,
+  LogIn,
   MapPin,
   ShoppingBasket,
   User,
@@ -14,7 +16,8 @@ import {
 import { WorkitLogo } from '../../components/common/WorkitLogo';
 import { useWorkit } from '../../context/WorkitContext';
 import { DELHI_NCR_AREAS } from '../../data/seedData';
-import type { ServiceCategoryId, ServiceItem } from '../../types/workit';
+import type { AppRole, ServiceCategoryId, ServiceItem } from '../../types/workit';
+import { CustomerAbout } from './CustomerAbout';
 import { CustomerBookingsAndTracking } from './CustomerBookingsAndTracking';
 import { CustomerCheckoutFlow } from './CustomerCheckoutFlow';
 import { CustomerDiscovery } from './CustomerDiscovery';
@@ -22,10 +25,10 @@ import { CustomerHome } from './CustomerHome';
 import { CustomerOnboarding } from './CustomerOnboarding';
 import { CustomerProfile } from './CustomerProfile';
 
-type CustomerTab = 'home' | 'services' | 'basket' | 'bookings' | 'profile';
+type CustomerTab = 'home' | 'services' | 'basket' | 'bookings' | 'profile' | 'about';
 
 interface CustomerAppProps {
-  onOpenRoleSwitcher: () => void;
+  onOpenRoleSwitcher: (portal?: AppRole) => void;
 }
 
 export const CustomerApp: React.FC<CustomerAppProps> = ({ onOpenRoleSwitcher }) => {
@@ -177,11 +180,12 @@ export const CustomerApp: React.FC<CustomerAppProps> = ({ onOpenRoleSwitcher }) 
 
             <button
               type="button"
-              onClick={onOpenRoleSwitcher}
-              className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#064C32] hover:bg-[#087A48] text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+              onClick={() => onOpenRoleSwitcher()}
+              aria-label="Sign in or switch portal"
+              className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#F3F6F4] hover:bg-[#E8F3E9] border border-[#DCE3DD] text-[#064C32] text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Roles</span>
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Login</span>
             </button>
           </div>
         </div>
@@ -237,8 +241,99 @@ export const CustomerApp: React.FC<CustomerAppProps> = ({ onOpenRoleSwitcher }) 
         )}
 
         {activeTab === 'profile' && (
-          <CustomerProfile onLaunchOnboarding={() => setShowOnboarding(true)} />
+          <CustomerProfile
+            onLaunchOnboarding={() => setShowOnboarding(true)}
+            onOpenPortalLogin={(portal) => onOpenRoleSwitcher(portal)}
+            onOpenAbout={() => {
+              setActiveTab('about');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         )}
+
+        {activeTab === 'about' && (
+          <CustomerAbout
+            onBack={() => setActiveTab('home')}
+            onBookService={() => {
+              setSelectedService(null);
+              setActiveTab('services');
+            }}
+            onOpenPortalLogin={(portal) => onOpenRoleSwitcher(portal)}
+          />
+        )}
+
+        {/* Clean Consumer Footer with About Us & Portal Switcher */}
+        <footer className="mt-10 pt-6 border-t border-[#E8ECE8] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <WorkitLogo size="sm" />
+              <p className="text-xs text-[#69756E]">
+                Your To&#8209;Do, Done. · Backed by RAYS · Delhi NCR
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('about');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
+                  activeTab === 'about'
+                    ? 'bg-[#E8F3E9] border-[#064C32] text-[#064C32]'
+                    : 'bg-white border-[#E8ECE8] text-[#17251E] hover:border-[#064C32]/40'
+                }`}
+              >
+                <Info className="w-3.5 h-3.5 text-[#087A48]" />
+                About Us
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenRoleSwitcher()}
+                className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#064C32] hover:bg-[#087A48] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Layers className="w-3.5 h-3.5" />
+                Switch to Other Apps
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E8ECE8]/70 text-[11px] text-[#69756E]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <button
+                type="button"
+                onClick={() => onOpenRoleSwitcher('pro')}
+                className="hover:text-[#064C32] font-semibold transition-colors"
+              >
+                WORKIT Pro
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenRoleSwitcher('runner')}
+                className="hover:text-[#064C32] font-semibold transition-colors"
+              >
+                Runner App
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenRoleSwitcher('partner')}
+                className="hover:text-[#064C32] font-semibold transition-colors"
+              >
+                Partner Portal
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenRoleSwitcher('admin')}
+                className="hover:text-[#064C32] font-semibold transition-colors"
+              >
+                Admin Console
+              </button>
+            </div>
+            <span>© {new Date().getFullYear()} WORKIT · RAYS</span>
+          </div>
+        </footer>
       </main>
 
       {/* Mobile Bottom Tab Bar (58px, strictly within 15% total sticky cap) */}
